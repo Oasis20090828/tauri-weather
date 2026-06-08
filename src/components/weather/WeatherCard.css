@@ -1,0 +1,149 @@
+.weather-card {
+  position: relative;
+  width: 380px;
+  height: 560px;
+  border-radius: 16px;
+  overflow: hidden;
+  box-shadow:
+    0 30px 60px -20px rgba(0, 0, 0, 0.45),
+    0 12px 24px -12px rgba(0, 0, 0, 0.35);
+  font-family:
+    -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+  color: #fff;
+  isolation: isolate;
+  user-select: none;
+}
+
+.weather-card__sky {
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(
+    180deg,
+    var(--sky-top) 0%,
+    var(--sky-bottom) 100%
+  );
+  transition: background 0.6s ease;
+  z-index: 0;
+}
+
+.weather-card__clouds {
+  position: absolute;
+  inset: 0;
+  z-index: 1;
+}
+
+.weather-card__rain {
+  position: absolute;
+  inset: 0;
+  z-index: 2;
+}
+
+.weather-card__info {
+  position: absolute;
+  inset: 0;
+  z-index: 4;
+  display: flex;
+  flex-direction: column;
+  padding: 32px 32px 28px;
+  pointer-events: none;
+}
+
+.weather-card__location {
+  display: flex;
+  align-items: baseline;
+  gap: 10px;
+  font-size: 18px;
+  font-weight: 500;
+  letter-spacing: 0.5px;
+  text-shadow: 0 2px 12px rgba(0, 0, 0, 0.35);
+}
+.weather-card__location-sub {
+  font-size: 12px;
+  opacity: 0.75;
+  font-weight: 400;
+}
+
+.weather-card__temperature {
+  margin-top: auto;
+  font-size: 96px;
+  font-weight: 200;
+  letter-spacing: -3px;
+  line-height: 1;
+  text-shadow: 0 4px 24px rgba(0, 0, 0, 0.35);
+  display: flex;
+  align-items: flex-start;
+}
+.weather-card__temperature-unit {
+  font-size: 36px;
+  font-weight: 300;
+  margin-top: 10px;
+  opacity: 0.85;
+}
+
+.weather-card__description {
+  margin-top: 6px;
+  font-size: 18px;
+  font-weight: 500;
+  text-shadow: 0 2px 10px rgba(0, 0, 0, 0.35);
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.weather-card__switcher {
+  position: relative;
+  z-index: 5;
+  margin-top: 20px;
+  display: flex;
+  gap: 6px;
+  padding: 6px;
+  border-radius: 18px;
+  background: rgba(255, 255, 255, 0.12);
+  backdrop-filter: blur(14px);
+  -webkit-backdrop-filter: blur(14px);
+  pointer-events: auto;
+}
+
+.weather-card__switch-btn {
+  flex: 1;
+  border: none;
+  background: transparent;
+  color: #fff;
+  font-size: 17px;
+  padding: 9px 0;
+  border-radius: 10px;
+  cursor: pointer;
+  transition:
+    background 0.25s ease,
+    transform 0.25s ease;
+  font-family: inherit;
+  min-width: 0;
+}
+.weather-card__switch-btn:hover {
+  background: rgba(255, 255, 255, 0.12);
+}
+.weather-card__switch-btn--active {
+  background: rgba(255, 255, 255, 0.28);
+  transform: scale(1.05);
+}
+
+.weather-card__demo {
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 24px;
+  background: #1a1f2b;
+  padding: 40px 20px;
+}
+
+.weather-card__demo-title {
+  color: #e0e6ef;
+  font-size: 14px;
+  letter-spacing: 2px;
+  text-transform: uppercase;
+  opacity: 0.6;
+  font-family:
+    -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+}
